@@ -16,7 +16,7 @@ helper: ["TBC"]     # boxed, comma-separated list of helpers' names, like ["Marl
 email: ["susan.mcclatchy@jax.org","jastubbs@bradley.edu"]    # boxed, comma-separated list of contact email addresses for the host, lead instructor, or whoever else is handling questions, like ["marlyn.wescoff@example.org", "fran.bilas@example.org", "ruth.lichterman@example.org"]
 # Optional variables
 collaborative_notes:  # URL for the workshop collaborative notes, e.g. an Etherpad or Google Docs document (e.g., https://pad.carpentries.org/2015-01-01-euphoria)
-eventbrite:           # alphanumeric key for Eventbrite registration, e.g., "1234567890AB" (if Eventbrite is being used)
+eventbrite: 2005972715391          # alphanumeric key for Eventbrite registration, e.g., "1234567890AB" (if Eventbrite is being used)
 what3words:           # what3words (https://what3words.com) address of the workshop venue, without leading slashes e.g. "globe.lessening.computers"
 # DON'T CHANGE THIS
 layout: workshop
@@ -349,6 +349,28 @@ Edit the text to match who can attend the workshop. For instance:
 </p>
 {% endcomment %}
 
+{% comment %}
+EVENTBRITE
+
+This block includes the Eventbrite registration widget if
+'eventbrite' has been set in the header.  You can delete it if you
+are not using Eventbrite, or leave it in, since it will not be
+displayed if the 'eventbrite' field in the header is not set.
+{% endcomment %}
+
+{% if page.eventbrite %}
+<strong>Some adblockers block the registration window. If you do not see the registration box below, please check your adblocker settings.</strong>
+<div id="eventbrite-widget-container"></div>
+<script src="https://www.eventbrite.com/static/widgets/eb_widgets.js"></script>
+<script type="text/javascript">
+    window.EBWidgets.createWidget({
+        // Required
+        widgetType: 'checkout',
+        eventId: {{page.eventbrite}},
+        iframeContainerId: 'eventbrite-widget-container',
+    });
+</script>
+{% endif %}
 
 {% comment %}
 COLLABORATIVE NOTES
